@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Marks and Gradebook Manager</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:20px;background:#f4f6f8;color:#222}
+main,.card{background:white;padding:20px;border-radius:10px;margin:12px 0;box-shadow:0 2px 8px #0001}
+input,select,textarea,button{padding:9px;margin:5px;border:1px solid #bbb;border-radius:5px}
+button{cursor:pointer;background:#2457a7;color:white;border:0} .result{margin-top:15px} .error{color:#b00020} .badge{padding:4px 8px;border-radius:5px;background:#e5efff}
+</style></head><body><main><h1>Student Marks and Gradebook Manager</h1><form id="form"><input id="studentName" placeholder="Student name" required><select id="subject"><option>HTML & CSS</option><option>JavaScript</option><option>React</option></select><input id="marks" type="number" min="0" max="100" step="1" placeholder="Marks" required><button>Save Student</button></form><p>Total Students: <b id="count">0</b> | Class Average: <b id="average">0</b></p><table><thead><tr><th>Roll ID</th><th>Name</th><th>Subject</th><th>Marks</th><th>Grade</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table><div id="result" class="result"></div></main>
+<script>
+var KEY="student_gradebook",students=JSON.parse(localStorage.getItem(KEY)||"[]"),editIndex=-1;
+function grade(m){return m>=80?"A":m>=60?"B":m>=40?"C":"Fail";}
+function save(){localStorage.setItem(KEY,JSON.stringify(students));render();}
+function render(){rows.innerHTML="";var total=0;students.forEach(function(s,i){total+=s.marks;var tr=document.createElement("tr");[s.id,s.name,s.subject,s.marks,grade(s.marks)].forEach(function(v){var td=document.createElement("td");td.innerText=v;tr.append(td);});var td=document.createElement("td"),edit=document.createElement("button"),del=document.createElement("button");edit.innerText="Edit";edit.onclick=function(){studentName.value=s.name;subject.value=s.subject;marks.value=s.marks;editIndex=i;};del.innerText="Delete";del.onclick=function(){students.splice(i,1);save();};td.append(edit,del);tr.append(td);rows.append(tr);});count.innerText=students.length;average.innerText=students.length?(total/students.length).toFixed(2):"0";}
+form.addEventListener("submit",function(e){e.preventDefault();var m=Number(marks.value),name=studentName.value.trim();if(!name||marks.value===""||!Number.isInteger(m)||m<0||m>100){alert("Enter a name and integer marks from 0 to 100.");return;}var record={id:editIndex<0?Date.now():students[editIndex].id,name:name,subject:subject.value,marks:m};if(editIndex<0)students.push(record);else students[editIndex]=record;editIndex=-1;form.reset();save();});render();
+</script></body></html>

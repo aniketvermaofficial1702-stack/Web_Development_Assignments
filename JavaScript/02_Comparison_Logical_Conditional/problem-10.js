@@ -1,0 +1,1 @@
+var age=28, experience=3, hasRelevantDegree=false; if(((age>=21 && age<=35) && experience>=2) || hasRelevantDegree) console.log("Eligible for Interview"); else console.log("Not Eligible for Interview");

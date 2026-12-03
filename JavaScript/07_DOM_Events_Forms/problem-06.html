@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Details Card Generator</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:20px;background:#f4f6f8;color:#222}
+main,.card{background:white;padding:20px;border-radius:10px;margin:12px 0;box-shadow:0 2px 8px #0001}
+input,select,textarea,button{padding:9px;margin:5px;border:1px solid #bbb;border-radius:5px}
+button{cursor:pointer;background:#2457a7;color:white;border:0} .result{margin-top:15px} .error{color:#b00020} .badge{padding:4px 8px;border-radius:5px;background:#e5efff}
+</style></head><body><main><h1>Employee Details Card Generator</h1><form id="employeeForm"><input id="empId" placeholder="Employee ID" required><input id="empName" placeholder="Name" required><input id="department" placeholder="Department" required><input id="designation" placeholder="Designation" required><input id="salary" type="number" min="0" placeholder="Salary" required><button>Submit Employee</button></form><div id="result" class="result"></div></main>
+<script>
+document.getElementById("employeeForm").addEventListener("submit",function(e){e.preventDefault();var employee={id:empId.value.trim(),name:empName.value.trim(),department:department.value.trim(),designation:designation.value.trim(),salary:Number(salary.value)};if(!employee.id||!employee.name||!employee.department||!employee.designation||salary.value===""){alert("All fields are required");return;}var card=document.createElement("div");card.className="card";card.innerText="ID: "+employee.id+" | Name: "+employee.name+" | Department: "+employee.department+" | Designation: "+employee.designation+" | Salary: ₹"+employee.salary;result.append(card);this.reset();});
+</script></body></html>

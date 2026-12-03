@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Persistent Todo Application</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:20px;background:#f4f6f8;color:#222}
+main,.card{background:white;padding:20px;border-radius:10px;margin:12px 0;box-shadow:0 2px 8px #0001}
+input,select,textarea,button{padding:9px;margin:5px;border:1px solid #bbb;border-radius:5px}
+button{cursor:pointer;background:#2457a7;color:white;border:0} .result{margin-top:15px} .error{color:#b00020} .badge{padding:4px 8px;border-radius:5px;background:#e5efff}
+</style></head><body><main><h1>Persistent Todo Application</h1><form id="form"><input id="task" placeholder="Task name" required><select id="priority" required><option value="">Priority</option><option>low</option><option>medium</option><option>high</option></select><button>Add / Update</button></form><select id="filter"><option>all</option><option>low</option><option>medium</option><option>high</option></select><p>Total: <b id="total">0</b></p><table><thead><tr><th>ID</th><th>Task</th><th>Priority</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table><div id="result" class="result"></div></main>
+<script>
+var KEY="todos_data",tasks=JSON.parse(localStorage.getItem(KEY)||"[]"),editId=null;
+function save(){localStorage.setItem(KEY,JSON.stringify(tasks));render();}
+function render(){rows.innerHTML="";var shown=tasks.filter(function(t){return filter.value==="all"||t.priority===filter.value;});total.innerText=tasks.length;if(!shown.length){rows.innerHTML='<tr><td colspan="4">No tasks found.</td></tr>';return;}shown.forEach(function(t){var tr=document.createElement("tr");tr.innerHTML="<td>"+t.id+"</td><td>"+escapeText(t.task)+"</td><td>"+t.priority+"</td><td></td>";var cell=tr.lastChild;var e=document.createElement("button");e.innerText="Edit";e.onclick=function(){task.value=t.task;priority.value=t.priority;editId=t.id;};var d=document.createElement("button");d.innerText="Delete";d.onclick=function(){tasks=tasks.filter(function(x){return x.id!==t.id;});save();};cell.append(e,d);rows.append(tr);});}
+function escapeText(s){var el=document.createElement("span");el.innerText=s;return el.innerHTML;}
+form.addEventListener("submit",function(e){e.preventDefault();var value=task.value.trim();if(!value||!priority.value)return;if(editId!==null){var t=tasks.find(function(x){return x.id===editId;});t.task=value;t.priority=priority.value;editId=null;}else tasks.push({id:Date.now(),task:value,priority:priority.value});form.reset();save();});filter.addEventListener("change",render);render();
+</script></body></html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paragraph Styling Dashboard</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:20px;background:#f4f6f8;color:#222}
+main,.card{background:white;padding:20px;border-radius:10px;margin:12px 0;box-shadow:0 2px 8px #0001}
+input,select,textarea,button{padding:9px;margin:5px;border:1px solid #bbb;border-radius:5px}
+button{cursor:pointer;background:#2457a7;color:white;border:0} .result{margin-top:15px} .error{color:#b00020} .badge{padding:4px 8px;border-radius:5px;background:#e5efff}
+</style></head><body><main><h1>Paragraph Styling Dashboard</h1><p>Paragraph one</p><p>Paragraph two</p><p>Paragraph three</p><p>Paragraph four</p><p>Paragraph five</p><button id="highlight">Highlight All</button><button id="increase">Increase Text Size</button><button id="reset">Reset Style</button><div id="result" class="result"></div></main>
+<script>
+var paragraphs=document.querySelectorAll("p");
+document.getElementById("highlight").addEventListener("click",function(){for(var i=0;i<paragraphs.length;i++) paragraphs[i].style.background="#fff2a8";});
+document.getElementById("increase").addEventListener("click",function(){for(var i=0;i<paragraphs.length;i++) paragraphs[i].style.fontSize="22px";});
+document.getElementById("reset").addEventListener("click",function(){for(var i=0;i<paragraphs.length;i++){paragraphs[i].style.background="";paragraphs[i].style.fontSize="";}});
+</script></body></html>

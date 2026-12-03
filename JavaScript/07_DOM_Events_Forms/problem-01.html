@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOM Element Explorer</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:20px;background:#f4f6f8;color:#222}
+main,.card{background:white;padding:20px;border-radius:10px;margin:12px 0;box-shadow:0 2px 8px #0001}
+input,select,textarea,button{padding:9px;margin:5px;border:1px solid #bbb;border-radius:5px}
+button{cursor:pointer;background:#2457a7;color:white;border:0} .result{margin-top:15px} .error{color:#b00020} .badge{padding:4px 8px;border-radius:5px;background:#e5efff}
+</style></head><body><main><h1>DOM Element Explorer</h1><h2 id="mainHeading">Original Heading</h2><p class="info">Paragraph one</p><p class="info">Paragraph two</p><p class="info">Paragraph three</p><input type="text" placeholder="Input field"><div id="result" class="result"></div></main>
+<script>
+document.getElementById("mainHeading").innerText="Welcome to DOM Practice";
+document.getElementsByClassName("info")[1].innerText="The second paragraph was updated.";
+document.querySelector('input[type="text"]').style.border="2px solid green";
+console.log("Paragraph count:",document.querySelectorAll("p").length);
+</script></body></html>

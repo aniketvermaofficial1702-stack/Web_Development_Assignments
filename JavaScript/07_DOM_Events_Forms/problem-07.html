@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course Enquiry Form</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:20px;background:#f4f6f8;color:#222}
+main,.card{background:white;padding:20px;border-radius:10px;margin:12px 0;box-shadow:0 2px 8px #0001}
+input,select,textarea,button{padding:9px;margin:5px;border:1px solid #bbb;border-radius:5px}
+button{cursor:pointer;background:#2457a7;color:white;border:0} .result{margin-top:15px} .error{color:#b00020} .badge{padding:4px 8px;border-radius:5px;background:#e5efff}
+</style></head><body><main><h1>Course Enquiry Form</h1><form id="enquiryForm"><input id="name" placeholder="Name" required><input id="email" type="email" placeholder="Email" required><input id="phone" type="tel" placeholder="Phone" required><select id="course" required><option value="">Select course</option><option>HTML</option><option>CSS</option><option>JavaScript</option><option>Python</option></select><button>Send Enquiry</button></form><div id="result" class="result"></div></main>
+<script>
+document.getElementById("enquiryForm").addEventListener("submit",function(e){e.preventDefault();var enquiry={name:document.getElementById("name").value.trim(),email:email.value.trim(),phone:phone.value.trim(),course:course.value};var messages={HTML:"We will help you start with HTML.",CSS:"Get ready to style beautiful pages with CSS.",JavaScript:"Our JavaScript team will contact you with course details.",Python:"We will help you begin Python programming."};var card=document.createElement("div");card.className="card";card.innerText="Enquiry received for "+enquiry.name+" ("+enquiry.course+"). "+messages[enquiry.course]+" Email: "+enquiry.email+" Phone: "+enquiry.phone;result.append(card);this.reset();});
+</script></body></html>

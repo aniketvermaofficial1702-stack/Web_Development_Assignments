@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Inventory and Stock Manager</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:20px;background:#f4f6f8;color:#222}
+main,.card{background:white;padding:20px;border-radius:10px;margin:12px 0;box-shadow:0 2px 8px #0001}
+input,select,textarea,button{padding:9px;margin:5px;border:1px solid #bbb;border-radius:5px}
+button{cursor:pointer;background:#2457a7;color:white;border:0} .result{margin-top:15px} .error{color:#b00020} .badge{padding:4px 8px;border-radius:5px;background:#e5efff}
+</style></head><body><main><h1>Product Inventory and Stock Manager</h1><form id="form"><input id="product" placeholder="Product name" required><input id="price" type="number" min="0.01" step="0.01" placeholder="Unit price" required><input id="qty" type="number" min="0" step="1" placeholder="Stock quantity" required><button>Save Product</button></form><table><thead><tr><th>SKU ID</th><th>Product</th><th>Unit Price</th><th>Quantity</th><th>Total Value</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rows"></tbody><tfoot><tr><td colspan="4">Total inventory valuation</td><td id="valuation">₹0</td><td colspan="2"></td></tr></tfoot></table><div id="result" class="result"></div></main>
+<script>
+var KEY="store_inventory",items=JSON.parse(localStorage.getItem(KEY)||"[]"),editId=null;
+function save(){localStorage.setItem(KEY,JSON.stringify(items));render();}
+function render(){rows.innerHTML="";var total=0;items.forEach(function(p){var value=p.price*p.quantity;total+=value;var status=p.quantity===0?"Out of Stock":p.quantity<=5?"Low Stock":"In Stock";var tr=document.createElement("tr");[p.id,p.name,"₹"+p.price.toFixed(2)].forEach(function(v){var td=document.createElement("td");td.innerText=v;tr.append(td);});var q=document.createElement("td"),minus=document.createElement("button"),plus=document.createElement("button");minus.innerText="-";minus.onclick=function(){p.quantity=Math.max(0,p.quantity-1);save();};plus.innerText="+";plus.onclick=function(){p.quantity++;save();};var num=document.createElement("span");num.innerText=" "+p.quantity+" ";q.append(minus,num,plus);tr.append(q);[ "₹"+value.toFixed(2),status].forEach(function(v){var td=document.createElement("td");td.innerText=v;tr.append(td);});var td=document.createElement("td"),e=document.createElement("button"),d=document.createElement("button");e.innerText="Edit";e.onclick=function(){product.value=p.name;price.value=p.price;qty.value=p.quantity;editId=p.id;};d.innerText="Delete";d.onclick=function(){items=items.filter(function(x){return x.id!==p.id;});save();};td.append(e,d);tr.append(td);rows.append(tr);});valuation.innerText="₹"+total.toFixed(2);}
+form.addEventListener("submit",function(e){e.preventDefault();var p=Number(price.value),q=Number(qty.value),n=product.value.trim();if(!n||!(p>0)||!Number.isInteger(q)||q<0){alert("Enter valid product, price and non-negative whole stock.");return;}if(editId===null)items.push({id:Date.now(),name:n,price:p,quantity:q});else{var i=items.findIndex(function(x){return x.id===editId;});items[i]={id:editId,name:n,price:p,quantity:q};}editId=null;form.reset();save();});render();
+</script></body></html>

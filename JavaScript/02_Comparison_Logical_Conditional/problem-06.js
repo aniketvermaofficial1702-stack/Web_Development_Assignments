@@ -1,0 +1,1 @@
+var enteredUsername="student", enteredPassword="hello123", savedUsername="student", savedPassword="hello123"; if(enteredUsername===savedUsername && enteredPassword===savedPassword) console.log("Login Successful"); else console.log("Login Failed");

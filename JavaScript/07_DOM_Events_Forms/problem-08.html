@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feedback Form and Rating Display</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:20px;background:#f4f6f8;color:#222}
+main,.card{background:white;padding:20px;border-radius:10px;margin:12px 0;box-shadow:0 2px 8px #0001}
+input,select,textarea,button{padding:9px;margin:5px;border:1px solid #bbb;border-radius:5px}
+button{cursor:pointer;background:#2457a7;color:white;border:0} .result{margin-top:15px} .error{color:#b00020} .badge{padding:4px 8px;border-radius:5px;background:#e5efff}
+</style></head><body><main><h1>Feedback Form and Rating Display</h1><form id="feedbackForm"><input id="person" placeholder="Your name" required><select id="rating" required><option value="">Rating</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select><textarea id="feedback" placeholder="Your feedback" required></textarea><button>Submit Feedback</button></form><div id="result" class="result"></div></main>
+<script>
+document.getElementById("feedbackForm").addEventListener("submit",function(e){e.preventDefault();var item={name:person.value.trim(),rating:Number(rating.value),feedback:feedback.value.trim()};if(!item.name||!item.rating||!item.feedback){alert("Complete all fields");return;}var stars="";for(var i=1;i<=5;i++) stars+=i<=item.rating?"★":"☆";var card=document.createElement("div");card.className="card";card.innerText=item.name+" | "+stars+" | "+item.feedback;result.append(card);this.reset();});
+</script></body></html>

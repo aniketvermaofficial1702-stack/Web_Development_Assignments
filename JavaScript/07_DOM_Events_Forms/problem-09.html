@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple To-Do List</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:20px;background:#f4f6f8;color:#222}
+main,.card{background:white;padding:20px;border-radius:10px;margin:12px 0;box-shadow:0 2px 8px #0001}
+input,select,textarea,button{padding:9px;margin:5px;border:1px solid #bbb;border-radius:5px}
+button{cursor:pointer;background:#2457a7;color:white;border:0} .result{margin-top:15px} .error{color:#b00020} .badge{padding:4px 8px;border-radius:5px;background:#e5efff}
+</style></head><body><main><h1>Simple To-Do List</h1><input id="taskInput" placeholder="Enter a task"><button id="addTask">Add Task</button><ul id="taskList"></ul><div id="result" class="result"></div></main>
+<script>
+document.getElementById("addTask").addEventListener("click",function(){var value=taskInput.value.trim();if(!value){alert("Enter a task first");return;}var li=document.createElement("li");li.innerText=value;taskList.append(li);taskInput.value="";});
+</script></body></html>

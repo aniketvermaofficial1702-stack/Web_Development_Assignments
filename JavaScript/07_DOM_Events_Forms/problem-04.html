@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Name Preview</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:20px;background:#f4f6f8;color:#222}
+main,.card{background:white;padding:20px;border-radius:10px;margin:12px 0;box-shadow:0 2px 8px #0001}
+input,select,textarea,button{padding:9px;margin:5px;border:1px solid #bbb;border-radius:5px}
+button{cursor:pointer;background:#2457a7;color:white;border:0} .result{margin-top:15px} .error{color:#b00020} .badge{padding:4px 8px;border-radius:5px;background:#e5efff}
+</style></head><body><main><h1>Live Name Preview</h1><input id="name" placeholder="Enter your name"><button id="preview">Show Preview</button><div id="result" class="result"></div></main>
+<script>
+document.getElementById("preview").addEventListener("click",function(){var name=document.getElementById("name").value.trim();if(!name){alert("Please enter your name");return;}var h=document.createElement("h2");h.innerText="Hello, "+name+"!";document.getElementById("result").append(h);});
+</script></body></html>

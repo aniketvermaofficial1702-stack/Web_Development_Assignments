@@ -1,0 +1,5 @@
+var products=[{productId:1,productName:"Mouse",category:"Electronics",price:500,stock:8},{productId:2,productName:"Keyboard",category:"Electronics",price:1200,stock:15},{productId:3,productName:"Notebook",category:"Stationery",price:60,stock:5},{productId:4,productName:"Bottle",category:"Lifestyle",price:300,stock:20},{productId:5,productName:"Pen Set",category:"Stationery",price:150,stock:7},{productId:6,productName:"Bag",category:"Lifestyle",price:900,stock:12}];
+function lowStock(list){ for(var i=0;i<list.length;i++) if(list[i].stock<10) console.log(list[i]); }
+function updatePrice(list,id,price){ for(var i=0;i<list.length;i++) if(list[i].productId===id){ list[i].price=price; return; } console.log("Product not found"); }
+function recordSale(list,id,quantity){ for(var i=0;i<list.length;i++) if(list[i].productId===id){ if(quantity>list[i].stock){console.log("Insufficient stock");return;} list[i].stock-=quantity; return; } console.log("Product not found"); }
+lowStock(products); updatePrice(products,2,1300); console.log("After price update:",products); recordSale(products,1,3); console.log("After sale:",products);

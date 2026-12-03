@@ -1,0 +1,3 @@
+var students=[{id:101,name:"Aarav",course:"CSE",marks:80},{id:102,name:"Riya",course:"AIML",marks:85},{id:103,name:"Kabir",course:"IT",marks:76},{id:104,name:"Meera",course:"CSE",marks:91},{id:105,name:"Dev",course:"AIML",marks:69}];
+function updateStudentMarks(list,id,newMarks){ for(var i=0;i<list.length;i++) if(list[i].id===id){ list[i].marks=newMarks; console.log("Updated:",list[i]); return true; } console.log("Student ID not found:",id); return false; }
+console.log("Before:",students); updateStudentMarks(students,103,91); updateStudentMarks(students,999,70); console.log("After:",students);

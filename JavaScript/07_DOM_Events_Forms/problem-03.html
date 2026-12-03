@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Theme Switcher</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:20px;background:#f4f6f8;color:#222}
+main,.card{background:white;padding:20px;border-radius:10px;margin:12px 0;box-shadow:0 2px 8px #0001}
+input,select,textarea,button{padding:9px;margin:5px;border:1px solid #bbb;border-radius:5px}
+button{cursor:pointer;background:#2457a7;color:white;border:0} .result{margin-top:15px} .error{color:#b00020} .badge{padding:4px 8px;border-radius:5px;background:#e5efff}
+</style></head><body><main><h1>Interactive Theme Switcher</h1><h2 id="heading">Try the events</h2><p id="message">Click, double-click, or move your mouse over the button.</p><button id="eventButton">Interact with me</button><div id="result" class="result"></div></main>
+<script>
+var btn=document.getElementById("eventButton"), msg=document.getElementById("message");
+btn.addEventListener("click",function(){document.body.style.background="lightblue";msg.innerText="Click event: light blue background";});
+btn.addEventListener("dblclick",function(){document.body.style.background="yellow";msg.innerText="Double-click event: yellow background";});
+btn.addEventListener("mouseenter",function(){document.body.style.background="#333";document.body.style.color="white";msg.innerText="Mouse entered: dark theme";});
+btn.addEventListener("mouseleave",function(){document.body.style.background="#f4f6f8";document.body.style.color="#222";msg.innerText="Mouse left: default theme restored";});
+</script></body></html>

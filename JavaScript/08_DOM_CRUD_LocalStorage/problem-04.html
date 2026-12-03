@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Book and Live Search</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:20px;background:#f4f6f8;color:#222}
+main,.card{background:white;padding:20px;border-radius:10px;margin:12px 0;box-shadow:0 2px 8px #0001}
+input,select,textarea,button{padding:9px;margin:5px;border:1px solid #bbb;border-radius:5px}
+button{cursor:pointer;background:#2457a7;color:white;border:0} .result{margin-top:15px} .error{color:#b00020} .badge{padding:4px 8px;border-radius:5px;background:#e5efff}
+</style></head><body><main><h1>Contact Book and Live Search</h1><form id="form"><input id="name" placeholder="Full name" required><input id="phone" type="tel" placeholder="10-digit phone" required><input id="email" type="email" placeholder="Email"><select id="tag"><option>Family</option><option>Friend</option><option>Work</option></select><button>Save Contact</button></form><input id="search" placeholder="Search name or phone"><table><thead><tr><th>#</th><th>Name</th><th>Phone</th><th>Email</th><th>Tag</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table><div id="result" class="result"></div></main>
+<script>
+var KEY="contacts_directory",contacts=JSON.parse(localStorage.getItem(KEY)||"[]"),editIndex=-1;
+function save(){localStorage.setItem(KEY,JSON.stringify(contacts));render();}
+function render(){rows.innerHTML="";var q=search.value.toLowerCase(),shown=contacts.map(function(c,i){return {c:c,i:i};}).filter(function(x){return x.c.name.toLowerCase().indexOf(q)!==-1||x.c.phone.indexOf(q)!==-1;});if(!shown.length){rows.innerHTML='<tr><td colspan="6">No matching contacts found.</td></tr>';return;}shown.forEach(function(x){var tr=document.createElement("tr");[x.i+1,x.c.name,x.c.phone,x.c.email,x.c.tag].forEach(function(v){var td=document.createElement("td");td.innerText=v;tr.append(td);});var td=document.createElement("td"),e=document.createElement("button"),d=document.createElement("button");e.innerText="Edit";e.onclick=function(){document.getElementById("name").value=x.c.name;phone.value=x.c.phone;email.value=x.c.email;tag.value=x.c.tag;editIndex=x.i;};d.innerText="Delete";d.onclick=function(){contacts.splice(x.i,1);save();};td.append(e,d);tr.append(td);rows.append(tr);});}
+form.addEventListener("submit",function(e){e.preventDefault();var p=phone.value.trim(),n=document.getElementById("name").value.trim();if(!n||!/^[0-9]{10}$/.test(p)){alert("Enter a name and exactly 10 numeric phone digits.");return;}for(var i=0;i<contacts.length;i++)if(contacts[i].phone===p&&i!==editIndex){alert("Phone number already exists!");return;}var c={name:n,phone:p,email:email.value.trim(),tag:tag.value};if(editIndex<0)contacts.push(c);else contacts[editIndex]=c;editIndex=-1;form.reset();save();});search.addEventListener("input",render);render();
+</script></body></html>

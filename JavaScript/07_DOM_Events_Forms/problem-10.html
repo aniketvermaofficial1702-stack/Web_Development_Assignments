@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Student Admission Portal</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:20px;background:#f4f6f8;color:#222}
+main,.card{background:white;padding:20px;border-radius:10px;margin:12px 0;box-shadow:0 2px 8px #0001}
+input,select,textarea,button{padding:9px;margin:5px;border:1px solid #bbb;border-radius:5px}
+button{cursor:pointer;background:#2457a7;color:white;border:0} .result{margin-top:15px} .error{color:#b00020} .badge{padding:4px 8px;border-radius:5px;background:#e5efff}
+</style></head><body><main><h1>Mini Student Admission Portal</h1><form id="admissionForm"><input id="fullName" placeholder="Student name" required><input id="studentEmail" type="email" placeholder="Email" required><input id="studentPhone" type="tel" placeholder="Phone" required><select id="studentCourse" required><option value="">Select course</option><option>CSE</option><option>AIML</option><option>IT</option></select><input id="studentCity" placeholder="City" required><button>Submit Admission</button></form><button id="clear">Clear Form</button><button id="theme">Change Theme</button><div id="result" class="result"></div></main>
+<script>
+var form=document.getElementById("admissionForm"), area=document.getElementById("result");
+function displayStudent(student){var card=document.createElement("div");card.className="card";card.innerText="Name: "+student.name+" | Email: "+student.email+" | Phone: "+student.phone+" | Course: "+student.course+" | City: "+student.city;area.append(card);}
+function clearForm(){form.reset();}
+function changeTheme(){area.style.background=area.style.background==="rgb(232, 242, 255)"?"white":"#e8f2ff";}
+form.addEventListener("submit",function(e){e.preventDefault();var student={name:fullName.value.trim(),email:studentEmail.value.trim(),phone:studentPhone.value.trim(),course:studentCourse.value,city:studentCity.value.trim()};if(!student.name||!student.email||!student.phone||!student.course||!student.city){alert("Please complete all fields");return;}displayStudent(student);});
+document.getElementById("clear").addEventListener("click",clearForm);document.getElementById("theme").addEventListener("click",changeTheme);
+</script></body></html>

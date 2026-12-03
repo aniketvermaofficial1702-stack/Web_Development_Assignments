@@ -1,0 +1,3 @@
+var cart=[{productId:1,productName:"Monitor",price:7000,quantity:1},{productId:2,productName:"Keyboard",price:1500,quantity:2},{productId:3,productName:"Mouse",price:800,quantity:1},{productId:4,productName:"Headphones",price:1200,quantity:1}];
+function calculateCart(items){ var subtotal=0; for(var i=0;i<items.length;i++){ items[i].amount=items[i].price*items[i].quantity; subtotal+=items[i].amount; console.log(items[i].productName+": ₹"+items[i].amount); } var discount=subtotal>=5000?subtotal*0.10:0; console.log("Subtotal: ₹"+subtotal,"Discount: ₹"+discount,"Final payable: ₹"+(subtotal-discount)); }
+calculateCart(cart);
